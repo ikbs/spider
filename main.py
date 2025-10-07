@@ -13,7 +13,7 @@ def financial_times_spider():
         while True:
             try:
                 # 设置useraget  
-                response = requests.get(url, headers=headers, proxies=proxies, verify=False, timeout=3)
+                response = requests.get(url, headers=headers, verify=False, timeout=3)
                 break
             except Exception as e:
                 write_log(e)
