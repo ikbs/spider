@@ -13,16 +13,10 @@ def financial_times_spider():
         while True:
             try:
                 # 设置useraget  
-                headers = {
-                    "User-Agent": random.choice(user_agents)
-                }
-                response = requests.get(url, headers=headers, proxies={"https": "http://127.0.0.1:7890"}, verify=False, timeout=3)
-                if response:
-                    break
-                else:
-                    continue
+                response = requests.get(url, headers=headers, proxies=proxies, verify=False, timeout=3)
+                break
             except Exception as e:
-                print(e)
+                write_log(e)
                 continue
         html = etree.HTML(response.text)
         html = html.xpath('//li[@class="o-teaser-collection__item o-grid-row"]')

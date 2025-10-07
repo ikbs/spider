@@ -34,7 +34,7 @@ def send_telegram_message(data):
     message = f"英国金融时报-更新了{len(data)}条数据"
     for item in data:
         message += f"\n{item['data']['heading']}\n{item['data']['standfirst']}\n{item['data']['href']}\n{item['data']['time']}"
-    requests.post(f"https://api.telegram.org/bot{telegram_api_key}/sendMessage",proxies={"https": "http://127.0.0.1:7890"}, json={"chat_id": telegram_chat_id, "text": message})
+    requests.post(f"https://api.telegram.org/bot{telegram_api_key}/sendMessage",proxies=proxies, headers=headers, json={"chat_id": telegram_chat_id, "text": message})
 
 def write_log(message):
     with open(log_file_name, "a") as f:
