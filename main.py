@@ -2,7 +2,7 @@ from lxml import etree
 import requests
 from env import *
 import random
-from utils import create_sqlite_db
+from utils import *
 
 def financial_times_spider():
     data = []
@@ -42,9 +42,5 @@ def financial_times_spider():
 
 if __name__ == "__main__":
     data = financial_times_spider()
-    conn = create_sqlite_db()
-    for item in data:
-        conn.execute('INSERT INTO financial_times_db (key, heading, standfirst, href, time) VALUES (?, ?, ?, ?, ?)', (item["key"], item["data"]["heading"], item["data"]["standfirst"], item["data"]["href"], item["data"]["time"]))
-    conn.commit()
-    conn.close()
-    print(len(data))
+    change_lines = update_financial_times_db(data)
+    print(f"更新了{change_lines}条数据")
