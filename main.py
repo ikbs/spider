@@ -4,14 +4,23 @@ from env import *
 import random
 from utils import *
 
+
+
 def financial_times_spider():
     data = []
     keys = []
     for url in spider_list["financial_times"]:
         while True:
             try:
-                response = requests.get(url, proxies={"https": "http://127.0.0.1:7890"}, verify=False, timeout=3)
-                break
+                # 设置useraget  
+                headers = {
+                    "User-Agent": random.choice(user_agents)
+                }
+                response = requests.get(url, headers=headers, proxies={"https": "http://127.0.0.1:7890"}, verify=False, timeout=3)
+                if response:
+                    break
+                else:
+                    continue
             except Exception as e:
                 print(e)
                 continue
@@ -25,7 +34,7 @@ def financial_times_spider():
 
          
             if heading and standfirst and time and href:
-                href = href[0]
+                href = "https://www.ft.com/" + href[0]
                 key = href.split('/')[-1]
 
                 if key not in keys:
@@ -42,5 +51,6 @@ def financial_times_spider():
 
 if __name__ == "__main__":
     data = financial_times_spider()
-    change_lines = update_financial_times_db(data)
-    print(f"更新了{change_lines}条数据")
+    change_lines,new_data = update_financial_times_db(data)
+    send_telegram_message(new_data)
+    write_log(f"更新了{change_lines}条数据")
